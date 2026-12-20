@@ -291,7 +291,7 @@ export function VolunteersPage() {
             <button
               type="button"
               onClick={() => setInviteOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto transition-colors duration-state-change"
+              className="btn-primary inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <UserPlus size={19} aria-hidden="true" />
               <span>Add Volunteer</span>
@@ -316,7 +316,7 @@ export function VolunteersPage() {
 
           {/* Add Volunteer Form (Strictly 2 fields: Full Name & Email Address) */}
           {inviteOpen && (
-            <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <section className="surface-card animate-panel-enter rounded-md p-gutter-lg flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-0.5">
                   <h2 className="font-headline text-headline-sm text-on-surface">
@@ -351,7 +351,7 @@ export function VolunteersPage() {
                       value={newName}
                       onChange={(e) => setNewName(e.target.value)}
                       placeholder="e.g., Meera Joshi"
-                      className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                      className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                     />
                   </label>
                   <label className="flex flex-col gap-gutter-xs">
@@ -365,7 +365,7 @@ export function VolunteersPage() {
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
                       placeholder="meera.j@example.com"
-                      className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                      className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                     />
                   </label>
                 </div>
@@ -374,14 +374,14 @@ export function VolunteersPage() {
                     type="button"
                     onClick={handleCancelInviteForm}
                     disabled={inviting}
-                    className="min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low disabled:opacity-60 font-label text-label-lg text-on-surface whitespace-nowrap transition-colors duration-state-change"
+                    className="btn-secondary min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg text-on-surface whitespace-nowrap"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={inviting}
-                    className="min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"
+                    className="btn-primary min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg whitespace-nowrap"
                   >
                     {inviting ? 'Creating...' : 'Send Invitation'}
                   </button>
@@ -394,7 +394,7 @@ export function VolunteersPage() {
           {shareInvite && shareUrl && (
             <section
               aria-label="Share personalized invitation"
-              className="bg-surface-container-lowest border border-brand-blue rounded-md p-gutter-lg flex flex-col gap-gutter-md"
+              className="surface-card animate-panel-enter border-brand-blue/50 rounded-md p-gutter-lg flex flex-col gap-gutter-md"
             >
               <div className="flex items-start justify-between gap-gutter-sm">
                 <div className="flex flex-col gap-gutter-xs min-w-0">
@@ -443,7 +443,7 @@ export function VolunteersPage() {
                   <button
                     type="button"
                     onClick={() => void handleCopy(shareUrl, 'link')}
-                    className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-md whitespace-nowrap transition-colors duration-state-change"
+                    className="btn-primary inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-label text-label-md whitespace-nowrap"
                   >
                     {copiedField === 'link' ? (
                       <>
@@ -466,7 +466,7 @@ export function VolunteersPage() {
                   href={gmailComposeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change"
+                  className="btn-secondary inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface whitespace-nowrap"
                 >
                   <Mail size={16} aria-hidden="true" />
                   <span>Share via Gmail</span>
@@ -475,7 +475,7 @@ export function VolunteersPage() {
                   href={whatsAppShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change"
+                  className="btn-secondary inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface whitespace-nowrap"
                 >
                   <MessageCircle size={16} aria-hidden="true" />
                   <span>Share via WhatsApp</span>
@@ -485,7 +485,7 @@ export function VolunteersPage() {
                   onClick={() =>
                     void handleCopy(`Subject: ${INVITE_SUBJECT}\n\n${shareEmailBody}`, 'message')
                   }
-                  className="inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface whitespace-nowrap transition-colors duration-state-change"
+                  className="btn-secondary inline-flex items-center justify-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface whitespace-nowrap"
                 >
                   {copiedField === 'message' ? (
                     <>
@@ -531,7 +531,7 @@ export function VolunteersPage() {
           )}
 
           {volunteers.length === 0 ? (
-            <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <div className="surface-card rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm animate-panel-enter">
               <Users size={28} className="text-on-surface-variant" aria-hidden="true" />
               <p className="font-title text-title-md text-on-surface">No volunteers yet</p>
               <p className="font-body text-body-sm text-on-surface-variant">
@@ -542,9 +542,9 @@ export function VolunteersPage() {
             <>
               {/* Desktop Table View */}
               <section className="hidden lg:block" aria-label="Volunteer directory table">
-                <div className="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+                <div className="surface-card rounded-md overflow-hidden">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-surface-container-low border-b border-outline-variant">
+                    <thead className="bg-gradient-to-b from-[#faf9f6] to-[#f2f1ec] border-b border-outline-variant/80">
                       <tr>
                         <th scope="col" className="px-gutter-lg py-gutter-sm">
                           <span className="font-label text-label-md text-on-surface-variant">
@@ -736,7 +736,7 @@ export function VolunteersPage() {
                   return (
                     <article
                       key={v.inviteId}
-                      className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm"
+                      className="surface-card surface-card-interactive rounded-md p-gutter-md flex flex-col gap-gutter-sm"
                     >
                       <div className="flex items-start justify-between gap-gutter-sm">
                         <div className="flex flex-col min-w-0 flex-1">

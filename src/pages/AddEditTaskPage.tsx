@@ -223,7 +223,7 @@ export function AddEditTaskPage() {
           )}
 
           {/* Form Card */}
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg lg:p-gutter-xl">
+          <section className="surface-card rounded-md p-gutter-lg lg:p-gutter-xl">
             <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-gutter-md">
               {/* Task Title */}
               <label className="flex flex-col gap-gutter-xs w-full">
@@ -235,7 +235,7 @@ export function AddEditTaskPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g., Concept Note Development"
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                 />
               </label>
 
@@ -250,7 +250,7 @@ export function AddEditTaskPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Outline the key deliverable and any helpful context for the volunteer..."
-                  className="w-full px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                 />
               </label>
 
@@ -268,7 +268,7 @@ export function AddEditTaskPage() {
                   required
                   value={assigneeEmail}
                   onChange={(e) => setAssigneeEmail(e.target.value)}
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                 >
                   <option value="">Select a volunteer</option>
                   {assigneeOptions.map((opt) => (
@@ -297,7 +297,7 @@ export function AddEditTaskPage() {
                     required
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                    className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm text-on-surface"
                   />
                 </label>
 
@@ -308,7 +308,7 @@ export function AddEditTaskPage() {
                     required
                     value={deadline}
                     onChange={(e) => setDeadline(e.target.value)}
-                    className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant font-mono text-mono-sm text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                    className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-mono text-mono-sm text-on-surface"
                   />
                 </label>
               </div>
@@ -319,7 +319,7 @@ export function AddEditTaskPage() {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                 >
                   {TASK_STATUS_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>
@@ -340,7 +340,7 @@ export function AddEditTaskPage() {
                   value={remarks}
                   onChange={(e) => setRemarks(e.target.value)}
                   placeholder="Optional note or instruction..."
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                 />
               </label>
 
@@ -348,14 +348,14 @@ export function AddEditTaskPage() {
               <div className="pt-gutter-md border-t border-outline-variant flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm">
                 <Link
                   to={backDestination}
-                  className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change"
+                  className="btn-secondary inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm text-on-surface font-label text-label-lg"
                 >
                   Cancel
                 </Link>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+                  className="btn-primary inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg"
                 >
                   {saving ? 'Saving...' : isEditing ? 'Save Changes' : 'Save Task'}
                 </button>

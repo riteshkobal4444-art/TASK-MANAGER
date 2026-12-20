@@ -6,7 +6,7 @@ export function TaskStatusBadge({ status }: { status: TaskStatus }) {
   return (
     <span
       role="status"
-      className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ${getStatusBadgeClasses(
+      className={`badge-status inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border border-black/[0.04] font-label text-label-sm whitespace-nowrap shrink-0 ${getStatusBadgeClasses(
         status
       )}`}
     >
@@ -19,7 +19,7 @@ export function OverdueBadge() {
   return (
     <span
       role="status"
-      className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap shrink-0"
+      className="badge-status inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-error/15 bg-error-container text-on-error-container font-label text-label-sm whitespace-nowrap shrink-0"
     >
       <Clock size={13} aria-hidden="true" />
       <span>Overdue</span>
@@ -31,7 +31,7 @@ export function DueSoonBadge() {
   return (
     <span
       role="status"
-      className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap shrink-0"
+      className="badge-status inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-warning/15 bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap shrink-0"
     >
       <Clock size={13} aria-hidden="true" />
       <span>Due Soon</span>
@@ -42,15 +42,15 @@ export function DueSoonBadge() {
 export function VolunteerStatusBadge({ status }: { status: InviteStatus }) {
   const classes =
     status === 'Active'
-      ? 'bg-success-container text-on-success-container'
+      ? 'bg-success-container text-on-success-container border-success/15'
       : status === 'Invited'
-      ? 'bg-warning-container text-on-warning-container'
-      : 'bg-neutral-container text-on-neutral-container';
+      ? 'bg-warning-container text-on-warning-container border-warning/15'
+      : 'bg-neutral-container text-on-neutral-container border-black/[0.05]';
 
   return (
     <span
       role="status"
-      className={`inline-flex items-center px-gutter-sm py-gutter-xs rounded-full font-label text-label-sm whitespace-nowrap shrink-0 ${classes}`}
+      className={`badge-status inline-flex items-center px-gutter-sm py-gutter-xs rounded-full border font-label text-label-sm whitespace-nowrap shrink-0 ${classes}`}
     >
       {status}
     </span>

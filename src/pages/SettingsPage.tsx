@@ -101,11 +101,11 @@ export function SettingsPage() {
         </section>
 
         {/* Profile Identity Card */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <section className="surface-card rounded-md p-gutter-lg flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md min-w-0">
               <div
-                className={`w-12 h-12 rounded-full ${avatarBg} flex items-center justify-center shrink-0`}
+                className={`w-12 h-12 rounded-full ${avatarBg} flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_12px_-4px_rgba(0,53,110,0.35)]`}
               >
                 <span className="font-title text-title-md">{initials}</span>
               </div>
@@ -141,13 +141,13 @@ export function SettingsPage() {
                 maxLength={FIELD_LIMITS.NAME_MAX}
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
-                className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
               />
             </label>
             <button
               type="submit"
               disabled={savingName}
-              className="min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low disabled:opacity-60 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"
+              className="btn-secondary min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm text-on-surface disabled:opacity-60 font-label text-label-lg whitespace-nowrap"
             >
               {savingName ? 'Saving...' : 'Save Name'}
             </button>
@@ -162,7 +162,7 @@ export function SettingsPage() {
         </section>
 
         {/* Change Password Card */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <section className="surface-card rounded-md p-gutter-lg flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-sm text-on-surface">Change Password</h2>
 
           {!hasPasswordProvider ? (
@@ -185,7 +185,7 @@ export function SettingsPage() {
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   autoComplete="current-password"
                   placeholder="Enter current password"
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                 />
               </label>
               <label className="flex flex-col gap-gutter-xs">
@@ -198,7 +198,7 @@ export function SettingsPage() {
                   onChange={(e) => setNewPassword(e.target.value)}
                   autoComplete="new-password"
                   placeholder="At least 8 characters"
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                 />
               </label>
               <label className="flex flex-col gap-gutter-xs">
@@ -213,7 +213,7 @@ export function SettingsPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   autoComplete="new-password"
                   placeholder="Re-enter new password"
-                  className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                  className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                 />
               </label>
 
@@ -229,7 +229,7 @@ export function SettingsPage() {
                 <button
                   type="submit"
                   disabled={savingPassword}
-                  className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+                  className="btn-primary inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg"
                 >
                   {savingPassword ? 'Updating...' : 'Update Password'}
                 </button>
@@ -239,7 +239,7 @@ export function SettingsPage() {
         </section>
 
         {/* Logout Section */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <section className="surface-card rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
           <div className="flex flex-col gap-gutter-xs">
             <h2 className="font-title text-title-md text-on-surface">Sign out of workspace</h2>
             <p className="font-body text-body-sm text-on-surface-variant">
@@ -249,7 +249,7 @@ export function SettingsPage() {
           <button
             type="button"
             onClick={() => void signOut()}
-            className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-error-container text-on-error-container border border-outline-variant hover:bg-error hover:text-on-error font-label text-label-lg shrink-0 whitespace-nowrap transition-colors duration-state-change"
+            className="btn-press inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm bg-error-container text-on-error-container border border-error/20 hover:bg-error hover:text-on-error font-label text-label-lg shrink-0 whitespace-nowrap"
           >
             <LogOut size={18} aria-hidden="true" />
             <span>Logout</span>

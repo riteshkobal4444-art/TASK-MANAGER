@@ -76,13 +76,15 @@ export function AppLayout({
   return (
     <div className="min-h-screen flex flex-col lg:flex-row bg-surface text-on-surface">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[240px] lg:shrink-0 lg:flex-col lg:justify-between bg-surface-container-lowest border-r border-outline-variant min-h-screen sticky top-0 h-screen p-gutter-md">
+      <aside className="hidden lg:flex lg:w-[244px] lg:shrink-0 lg:flex-col lg:justify-between chrome-sidebar min-h-screen sticky top-0 h-screen p-gutter-md">
         <div className="flex flex-col gap-gutter-lg">
           <Link
             to={isAdmin ? '/dashboard' : '/my-tasks'}
-            className="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-surface-container-low transition-colors duration-state-change"
+            className="btn-press flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-sm hover:bg-surface-container-low/75 group"
           >
-            <BrandMark size="md" />
+            <div className="group-hover:scale-[1.04] transition-transform duration-200">
+              <BrandMark size="md" />
+            </div>
             <div className="flex flex-col min-w-0">
               <span className="font-title text-title-md text-on-surface leading-tight whitespace-nowrap truncate">
                 Garad Foundation
@@ -93,7 +95,7 @@ export function AppLayout({
             </div>
           </Link>
 
-          <nav aria-label="Primary navigation" className="flex flex-col gap-gutter-xs">
+          <nav aria-label="Primary navigation" className="flex flex-col gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = isItemActive(item);
@@ -102,13 +104,13 @@ export function AppLayout({
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                  className={`btn-press flex items-center gap-gutter-sm min-h-[42px] px-gutter-sm py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap shrink-0 transition-all duration-150 ${
                     active
-                      ? 'bg-primary-container text-on-primary-container'
-                      : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+                      ? 'nav-item-active'
+                      : 'text-on-surface-variant hover:bg-surface-container-low/80 hover:text-on-surface hover:translate-x-[2px]'
                   }`}
                 >
-                  <Icon size={20} strokeWidth={active ? 2.2 : 1.8} />
+                  <Icon size={19} strokeWidth={active ? 2.2 : 1.8} />
                   <span>{item.label}</span>
                 </NavLink>
               );
@@ -119,10 +121,10 @@ export function AppLayout({
         {/* User Footer */}
         <Link
           to="/settings"
-          className="flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-brand-blue transition-colors duration-state-change"
+          className="surface-card surface-card-interactive flex items-center gap-gutter-sm p-gutter-sm rounded-sm"
         >
           <div
-            className={`w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center shrink-0`}
+            className={`w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_6px_-2px_rgba(0,53,110,0.3)]`}
           >
             <span className="font-label text-label-md">{initials}</span>
           </div>
@@ -138,11 +140,11 @@ export function AppLayout({
       </aside>
 
       {/* Mobile Top Bar */}
-      <header className="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm min-h-[56px]">
+      <header className="lg:hidden sticky top-0 z-30 chrome-topbar px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm min-h-[56px]">
         {mobileBackTo ? (
           <Link
             to={mobileBackTo.to}
-            className="inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface min-h-[40px] whitespace-nowrap shrink-0"
+            className="btn-press inline-flex items-center gap-gutter-xs text-on-surface-variant hover:text-on-surface min-h-[40px] whitespace-nowrap shrink-0"
           >
             <ArrowLeft size={20} aria-hidden="true" />
             <span className="font-label text-label-lg">{mobileBackTo.label}</span>
@@ -150,7 +152,7 @@ export function AppLayout({
         ) : (
           <Link
             to={isAdmin ? '/dashboard' : '/my-tasks'}
-            className="flex items-center gap-gutter-sm min-w-0"
+            className="btn-press flex items-center gap-gutter-sm min-w-0"
           >
             <BrandMark size="sm" />
             <span className="font-title text-title-md text-on-surface truncate">
@@ -163,7 +165,7 @@ export function AppLayout({
           <Link
             to="/settings"
             aria-label="Account settings"
-            className={`w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center shrink-0`}
+            className={`btn-press w-9 h-9 rounded-full ${avatarBg} flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_6px_-2px_rgba(0,53,110,0.3)]`}
           >
             <span className="font-label text-label-sm">{initials}</span>
           </Link>
@@ -172,7 +174,10 @@ export function AppLayout({
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 px-gutter-md py-gutter-lg lg:px-gutter-xl lg:py-gutter-xl pb-24 lg:pb-gutter-xl">
-        <div className={`${maxWidthClass} mx-auto flex flex-col gap-gutter-lg`}>
+        <div
+          key={location.pathname}
+          className={`${maxWidthClass} mx-auto flex flex-col gap-gutter-lg animate-page-enter`}
+        >
           {children}
         </div>
       </main>
@@ -180,7 +185,7 @@ export function AppLayout({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className={`lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-xs py-gutter-xs grid ${
+        className={`lg:hidden fixed bottom-0 inset-x-0 z-30 chrome-bottombar px-gutter-xs py-gutter-xs grid ${
           isAdmin ? 'grid-cols-5' : 'grid-cols-2'
         }`}
       >
@@ -192,8 +197,8 @@ export function AppLayout({
               key={item.to}
               to={item.to}
               aria-current={active ? 'page' : undefined}
-              className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded whitespace-nowrap ${
-                active ? 'text-primary' : 'text-on-surface-variant'
+              className={`btn-press flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded-sm whitespace-nowrap ${
+                active ? 'text-primary bg-primary-container/65' : 'text-on-surface-variant'
               }`}
             >
               <Icon size={20} strokeWidth={active ? 2.2 : 1.8} />

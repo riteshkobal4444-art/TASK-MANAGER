@@ -196,7 +196,7 @@ export function TaskDetailsPage() {
                 <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
                   <Link
                     to={`/tasks/${task.taskId}/edit`}
-                    className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"
+                    className="btn-secondary inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-on-surface font-label text-label-lg whitespace-nowrap"
                   >
                     <Pencil size={17} aria-hidden="true" />
                     <span>Edit Task</span>
@@ -204,7 +204,7 @@ export function TaskDetailsPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(true)}
-                    className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container border border-outline-variant hover:bg-error hover:text-on-error font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"
+                    className="btn-press inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-sm rounded-sm bg-error-container text-on-error-container border border-error/20 hover:bg-error hover:text-on-error font-label text-label-lg whitespace-nowrap"
                   >
                     <Trash2 size={17} aria-hidden="true" />
                     <span>Delete</span>
@@ -218,7 +218,7 @@ export function TaskDetailsPage() {
           {confirmDelete && isAdmin && (
             <div
               role="alert"
-              className="bg-error-container border border-outline-variant rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm"
+              className="animate-panel-enter bg-error-container border border-error/20 rounded-md p-gutter-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm shadow-[0_6px_16px_-8px_rgba(191,7,21,0.18)]"
             >
               <p className="font-body text-body-md text-on-error-container">
                 Delete this task permanently? This cannot be undone.
@@ -261,7 +261,7 @@ export function TaskDetailsPage() {
           )}
 
           {/* Task Summary & Metadata Card */}
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+          <section className="surface-card rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-label text-label-md text-on-surface-variant">Description</h2>
               <p className="font-body text-body-lg text-on-surface max-w-prose">
@@ -320,7 +320,7 @@ export function TaskDetailsPage() {
           </section>
 
           {/* Update Progress & Remarks */}
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <section className="surface-card rounded-md p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex flex-col gap-gutter-xs">
               <h2 className="font-headline text-headline-sm text-on-surface">
                 Update Progress &amp; Remarks
@@ -340,7 +340,7 @@ export function TaskDetailsPage() {
                     <select
                       value={status}
                       onChange={(e) => setStatus(e.target.value as TaskStatus)}
-                      className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                      className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface"
                     >
                       {TASK_STATUS_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -358,7 +358,7 @@ export function TaskDetailsPage() {
                       value={remark}
                       onChange={(e) => setRemark(e.target.value)}
                       placeholder="Share an update or blocker..."
-                      className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                      className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                     />
                   </label>
                 </div>
@@ -367,7 +367,7 @@ export function TaskDetailsPage() {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+                    className="btn-primary inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg"
                   >
                     {saving ? 'Saving...' : 'Save Update'}
                   </button>
@@ -377,8 +377,8 @@ export function TaskDetailsPage() {
           </section>
 
           {/* Activity History */}
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
-            <header className="px-gutter-lg py-gutter-md border-b border-outline-variant">
+          <section className="surface-card rounded-md overflow-hidden">
+            <header className="px-gutter-lg py-gutter-md border-b border-outline-variant/80 bg-gradient-to-b from-white to-[#faf9f6]">
               <h2 className="font-headline text-headline-sm text-on-surface">
                 Activity History
               </h2>

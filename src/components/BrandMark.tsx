@@ -12,7 +12,7 @@ export function BrandMark({ size = 'md' }: BrandMarkProps) {
   const cfg = SIZE_CLASSES[size];
   return (
     <div
-      className={`${cfg.box} bg-primary-container flex items-center justify-center border border-outline-variant shrink-0`}
+      className={`${cfg.box} bg-gradient-to-b from-[#f4f8ff] to-[#e4eeff] flex items-center justify-center border border-primary/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_-4px_rgba(0,83,166,0.28)] shrink-0 transition-transform duration-200`}
       aria-hidden="true"
     >
       <svg

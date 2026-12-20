@@ -115,7 +115,7 @@ export function AllTasksPage() {
             </div>
             <Link
               to="/tasks/new"
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto transition-colors duration-state-change"
+              className="btn-primary inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <Plus size={20} aria-hidden="true" />
               <span>Add Task</span>
@@ -160,7 +160,7 @@ export function AllTasksPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by task title or volunteer..."
-                    className="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                    className="input-elevated w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                   />
                 </div>
               </label>
@@ -180,10 +180,10 @@ export function AllTasksPage() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => setActiveFilter(option)}
-                    className={`min-h-[36px] px-gutter-md py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors duration-state-change ${
+                    className={`min-h-[36px] px-gutter-md py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap shrink-0 ${
                       selected
-                        ? 'bg-primary text-on-primary'
-                        : 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low'
+                        ? 'btn-primary'
+                        : 'btn-secondary text-on-surface-variant hover:text-on-surface'
                     }`}
                   >
                     {option === 'All' ? `All (${count})` : `${option}${count > 0 ? ` (${count})` : ''}`}
@@ -194,7 +194,7 @@ export function AllTasksPage() {
           </section>
 
           {filteredTasks.length === 0 ? (
-            <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <div className="surface-card rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm animate-panel-enter">
               <SearchX size={28} className="text-on-surface-variant" aria-hidden="true" />
               <p className="font-title text-title-md text-on-surface">
                 {tasks.length === 0 ? 'No tasks created yet' : 'No matching tasks'}
@@ -211,7 +211,7 @@ export function AllTasksPage() {
                     setSearchQuery('');
                     setActiveFilter('All');
                   }}
-                  className="mt-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded border border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low font-label text-label-md text-on-surface"
+                  className="btn-secondary mt-gutter-xs min-h-[40px] px-gutter-md py-gutter-xs rounded-sm font-label text-label-md text-on-surface"
                 >
                   Clear filters
                 </button>
@@ -221,9 +221,9 @@ export function AllTasksPage() {
             <>
               {/* Desktop Table View */}
               <section className="hidden lg:block" aria-label="Tasks table">
-                <div className="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+                <div className="surface-card rounded-md overflow-hidden">
                   <table className="w-full text-left border-collapse">
-                    <thead className="bg-surface-container-low border-b border-outline-variant">
+                    <thead className="bg-gradient-to-b from-[#faf9f6] to-[#f2f1ec] border-b border-outline-variant/80">
                       <tr>
                         <th scope="col" className="px-gutter-lg py-gutter-sm">
                           <span className="font-label text-label-md text-on-surface-variant">
@@ -257,7 +257,7 @@ export function AllTasksPage() {
                         return (
                           <tr
                             key={task.taskId}
-                            className="hover:bg-surface-container-low transition-colors duration-state-change"
+                            className="group hover:bg-surface-container-low/70 transition-colors duration-150"
                           >
                             <td className="px-gutter-lg py-gutter-md">
                               <Link
@@ -314,7 +314,7 @@ export function AllTasksPage() {
                     <Link
                       key={task.taskId}
                       to={`/tasks/${task.taskId}`}
-                      className="block bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md hover:border-brand-blue transition-colors duration-state-change"
+                      className="surface-card surface-card-interactive block rounded-md p-gutter-md"
                     >
                       <header className="flex items-start justify-between gap-gutter-sm mb-gutter-sm">
                         <h2 className="font-title text-title-md text-on-surface">

@@ -239,8 +239,8 @@ export function InviteAcceptPage() {
             </div>
           </header>
 
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md text-center items-center">
-            <div className="w-12 h-12 rounded-md bg-error-container text-error flex items-center justify-center">
+          <section className="surface-card animate-panel-enter rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md text-center items-center">
+            <div className="w-12 h-12 rounded-md bg-error-container text-error flex items-center justify-center border border-error/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
               <ShieldAlert size={24} aria-hidden="true" />
             </div>
             <h2 className="font-headline text-headline-sm text-on-surface">
@@ -251,7 +251,7 @@ export function InviteAcceptPage() {
             </p>
             <Link
               to="/login"
-              className="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg transition-colors duration-state-change"
+              className="btn-primary w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg"
             >
               Go to Sign In
             </Link>
@@ -263,7 +263,7 @@ export function InviteAcceptPage() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-gutter-md py-gutter-xl bg-surface">
-      <div className="w-full max-w-[440px] flex flex-col gap-gutter-lg">
+      <div className="w-full max-w-[440px] flex flex-col gap-gutter-lg animate-page-enter">
         {/* Brand Header */}
         <header className="flex flex-col items-center text-center gap-gutter-sm">
           <BrandMark size="lg" />
@@ -277,7 +277,7 @@ export function InviteAcceptPage() {
           </div>
         </header>
 
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <section className="surface-card rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
           {activated ? (
             <div className="flex flex-col items-center text-center gap-gutter-md py-gutter-sm">
               <div className="w-12 h-12 rounded-md bg-success-container text-success flex items-center justify-center">
@@ -392,7 +392,7 @@ export function InviteAcceptPage() {
                     type="button"
                     onClick={() => void handleGoogleAccept()}
                     disabled={googleLoading || emailSubmitting || activating}
-                    className="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+                    className="btn-primary w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg"
                   >
                     <span className="w-5 h-5 rounded-sm bg-surface-container-lowest inline-flex items-center justify-center shrink-0">
                       <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
@@ -443,7 +443,7 @@ export function InviteAcceptPage() {
                     {showEmailForm && (
                       <form
                         onSubmit={(e) => void handleEmailSubmit(e)}
-                        className="flex flex-col gap-gutter-md"
+                        className="flex flex-col gap-gutter-md animate-panel-enter"
                       >
                         <div className="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-surface-container-low border border-outline-variant">
                           <button

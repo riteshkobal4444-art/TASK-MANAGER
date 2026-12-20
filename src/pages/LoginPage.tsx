@@ -57,8 +57,8 @@ export function LoginPage() {
             </div>
           </header>
 
-          <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md text-center items-center">
-            <div className="w-12 h-12 rounded-md bg-warning-container text-warning flex items-center justify-center">
+          <section className="surface-card rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md text-center items-center animate-panel-enter">
+            <div className="w-12 h-12 rounded-md bg-warning-container text-warning flex items-center justify-center border border-warning/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
               <ShieldAlert size={24} aria-hidden="true" />
             </div>
             <h2 className="font-headline text-headline-sm text-on-surface">{heading}</h2>
@@ -66,7 +66,7 @@ export function LoginPage() {
             <button
               type="button"
               onClick={() => void signOut()}
-              className="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg transition-colors duration-state-change"
+              className="btn-primary w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg"
             >
               <LogOut size={18} aria-hidden="true" />
               <span>Sign Out</span>
@@ -138,7 +138,7 @@ export function LoginPage() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-gutter-md py-gutter-xl bg-surface">
-      <div className="w-full max-w-[420px] flex flex-col gap-gutter-lg">
+      <div className="w-full max-w-[420px] flex flex-col gap-gutter-lg animate-page-enter">
         {/* Brand Header */}
         <header className="flex flex-col items-center text-center gap-gutter-sm">
           <BrandMark size="lg" />
@@ -153,7 +153,7 @@ export function LoginPage() {
         </header>
 
         {/* Sign In Card */}
-        <section className="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+        <section className="surface-card rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs">
             <h2 className="font-headline text-headline-sm text-on-surface">
               Sign in to your account
@@ -184,7 +184,7 @@ export function LoginPage() {
             type="button"
             onClick={() => void handleGoogleSignIn()}
             disabled={googleLoading || submitting}
-            className="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+            className="btn-secondary w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm text-on-surface disabled:opacity-60 font-label text-label-lg"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -232,7 +232,7 @@ export function LoginPage() {
                   autoComplete="email"
                   inputMode="email"
                   placeholder="name@garadfoundation.org"
-                  className="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                 />
               </div>
             </label>
@@ -270,7 +270,7 @@ export function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete="current-password"
                   placeholder="Enter your password"
-                  className="w-full min-h-[44px] pl-10 pr-11 py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change"
+                  className="input-elevated w-full min-h-[44px] pl-10 pr-11 py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                 />
                 <button
                   type="button"
@@ -300,7 +300,7 @@ export function LoginPage() {
             <button
               type="submit"
               disabled={submitting || googleLoading}
-              className="w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover active:bg-primary disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change mt-gutter-xs"
+              className="btn-primary w-full inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg mt-gutter-xs"
             >
               {submitting ? 'Signing in...' : 'Sign In'}
             </button>

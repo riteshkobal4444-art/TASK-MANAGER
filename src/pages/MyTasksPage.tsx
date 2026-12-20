@@ -11,6 +11,7 @@ import {
 import { FeedbackBanner } from '../components/FeedbackBanner';
 import { PageLoading } from '../components/LoadingSkeleton';
 import { DueSoonBadge, OverdueBadge, TaskStatusBadge } from '../components/StatusBadge';
+import { TiltStatCard } from '../components/TiltStatCard';
 import { useAuth } from '../context/AuthContext';
 import { formatReadableError } from '../firebase/config';
 import { AppLayout } from '../layouts/AppLayout';
@@ -72,12 +73,12 @@ function QuickUpdateTaskCard({
   };
 
   return (
-    <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+    <article className="surface-card surface-card-interactive rounded-md p-gutter-lg flex flex-col gap-gutter-md">
       <header className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-gutter-sm">
         <div className="flex flex-col gap-gutter-xs min-w-0">
           <Link
             to={`/tasks/${task.taskId}`}
-            className="font-headline text-headline-sm text-on-surface hover:text-primary"
+            className="font-headline text-headline-sm text-on-surface hover:text-primary transition-colors duration-150"
           >
             {task.title}
           </Link>
@@ -122,7 +123,7 @@ function QuickUpdateTaskCard({
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
-              className="w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+              className="input-elevated w-full min-h-[44px] px-gutter-sm py-gutter-xs rounded-sm text-body-md text-on-surface"
             >
               {TASK_STATUS_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
@@ -139,14 +140,14 @@ function QuickUpdateTaskCard({
               value={remark}
               onChange={(e) => setRemark(e.target.value)}
               placeholder="Add a brief progress note..."
-              className="w-full min-h-[44px] px-gutter-md py-gutter-xs rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+              className="input-elevated w-full min-h-[44px] px-gutter-md py-gutter-xs rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
             />
           </label>
           <div className="sm:col-span-2">
             <button
               type="submit"
               disabled={saving}
-              className="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover disabled:opacity-60 font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"
+              className="btn-primary w-full min-h-[44px] px-gutter-md py-gutter-sm rounded-sm disabled:opacity-60 font-label text-label-lg whitespace-nowrap"
             >
               {saving ? 'Saving...' : 'Update'}
             </button>
@@ -276,42 +277,38 @@ export function MyTasksPage() {
             aria-label="Your task summary"
             className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"
           >
-            <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface-variant">Assigned</span>
-                <ClipboardList size={18} className="text-primary" aria-hidden="true" />
-              </div>
-              <p className="font-display text-display-md-mobile text-on-surface tabular-nums">
-                {metrics.total}
-              </p>
-            </article>
-            <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface-variant">In Progress</span>
-                <Hourglass size={18} className="text-brand-blue" aria-hidden="true" />
-              </div>
-              <p className="font-display text-display-md-mobile text-on-surface tabular-nums">
-                {metrics.inProgress}
-              </p>
-            </article>
-            <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface-variant">Pending</span>
-                <Clock size={18} className="text-warning" aria-hidden="true" />
-              </div>
-              <p className="font-display text-display-md-mobile text-on-surface tabular-nums">
-                {metrics.pending}
-              </p>
-            </article>
-            <article className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
-              <div className="flex items-center justify-between gap-gutter-xs">
-                <span className="font-label text-label-md text-on-surface-variant">Completed</span>
-                <CheckCircle2 size={18} className="text-success" aria-hidden="true" />
-              </div>
-              <p className="font-display text-display-md-mobile text-on-surface tabular-nums">
-                {metrics.completed}
-              </p>
-            </article>
+            <TiltStatCard
+              label="Assigned"
+              value={metrics.total}
+              icon={ClipboardList}
+              tone="primary"
+              index={0}
+              compact
+            />
+            <TiltStatCard
+              label="In Progress"
+              value={metrics.inProgress}
+              icon={Hourglass}
+              tone="info"
+              index={1}
+              compact
+            />
+            <TiltStatCard
+              label="Pending"
+              value={metrics.pending}
+              icon={Clock}
+              tone="warning"
+              index={2}
+              compact
+            />
+            <TiltStatCard
+              label="Completed"
+              value={metrics.completed}
+              icon={CheckCircle2}
+              tone="success"
+              index={3}
+              compact
+            />
           </section>
 
           {/* Search & Filters */}
@@ -330,7 +327,7 @@ export function MyTasksPage() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search your assigned tasks..."
-                    className="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none"
+                    className="input-elevated w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-sm text-body-md text-on-surface placeholder:text-on-surface-variant"
                   />
                 </label>
               </div>
@@ -347,10 +344,10 @@ export function MyTasksPage() {
                       type="button"
                       aria-pressed={active}
                       onClick={() => setActiveFilter(opt)}
-                      className={`min-h-[36px] px-gutter-md py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap transition-colors duration-state-change ${
+                      className={`min-h-[36px] px-gutter-md py-gutter-xs rounded-full font-label text-label-md whitespace-nowrap ${
                         active
-                          ? 'bg-primary text-on-primary'
-                          : 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container-low'
+                          ? 'btn-primary'
+                          : 'btn-secondary text-on-surface-variant hover:text-on-surface'
                       }`}
                     >
                       {opt}
@@ -363,7 +360,7 @@ export function MyTasksPage() {
 
           {/* Task Cards */}
           {filteredTasks.length === 0 ? (
-            <div className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <div className="surface-card rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-sm animate-panel-enter">
               <SearchX size={28} className="text-on-surface-variant" aria-hidden="true" />
               <p className="font-title text-title-md text-on-surface">
                 {tasks.length === 0 ? 'No tasks assigned yet.' : 'No matching tasks'}

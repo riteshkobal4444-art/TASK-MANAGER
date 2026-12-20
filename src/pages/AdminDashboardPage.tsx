@@ -10,6 +10,7 @@ import {
 import { FeedbackBanner } from '../components/FeedbackBanner';
 import { PageLoading } from '../components/LoadingSkeleton';
 import { DueSoonBadge, OverdueBadge, TaskStatusBadge } from '../components/StatusBadge';
+import { TiltStatCard } from '../components/TiltStatCard';
 import { useAuth } from '../context/AuthContext';
 import { formatReadableError } from '../firebase/config';
 import { AppLayout } from '../layouts/AppLayout';
@@ -128,7 +129,7 @@ export function AdminDashboardPage() {
             </div>
             <Link
               to="/tasks/new"
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto transition-colors duration-state-change"
+              className="btn-primary inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg whitespace-nowrap shrink-0 self-start sm:self-auto"
             >
               <Plus size={20} aria-hidden="true" />
               <span>Add New Task</span>
@@ -151,60 +152,51 @@ export function AdminDashboardPage() {
             />
           )}
 
-          {/* Four Compact Summary Cards */}
+          {/* Four 3D Floating Summary Cards */}
           <section
             aria-label="Task summary metrics"
             className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"
           >
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <header className="flex items-center justify-between gap-gutter-xs">
-                <h2 className="font-label text-label-md text-on-surface-variant">Total Tasks</h2>
-                <ClipboardList size={20} className="text-primary shrink-0" aria-hidden="true" />
-              </header>
-              <p className="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">
-                {metrics.total}
-              </p>
-            </article>
-
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <header className="flex items-center justify-between gap-gutter-xs">
-                <h2 className="font-label text-label-md text-on-surface-variant">Completed</h2>
-                <CheckCircle2 size={20} className="text-success shrink-0" aria-hidden="true" />
-              </header>
-              <p className="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">
-                {metrics.completed}
-              </p>
-            </article>
-
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <header className="flex items-center justify-between gap-gutter-xs">
-                <h2 className="font-label text-label-md text-on-surface-variant">In Progress</h2>
-                <Hourglass size={20} className="text-brand-blue shrink-0" aria-hidden="true" />
-              </header>
-              <p className="font-display text-display-md-mobile lg:text-display-md text-on-surface tabular-nums">
-                {metrics.inProgress}
-              </p>
-            </article>
-
-            <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md lg:p-gutter-lg flex flex-col justify-between gap-gutter-sm">
-              <header className="flex items-center justify-between gap-gutter-xs">
-                <h2 className="font-label text-label-md text-on-surface-variant">Overdue</h2>
-                <Clock size={20} className="text-error shrink-0" aria-hidden="true" />
-              </header>
-              <p
-                className={`font-display text-display-md-mobile lg:text-display-md tabular-nums ${
-                  metrics.overdue > 0 ? 'text-error' : 'text-on-surface'
-                }`}
-              >
-                {metrics.overdue}
-              </p>
-            </article>
+            <TiltStatCard
+              label="Total Tasks"
+              value={metrics.total}
+              icon={ClipboardList}
+              tone="primary"
+              index={0}
+            />
+            <TiltStatCard
+              label="Completed"
+              value={metrics.completed}
+              icon={CheckCircle2}
+              tone="success"
+              index={1}
+            />
+            <TiltStatCard
+              label="In Progress"
+              value={metrics.inProgress}
+              icon={Hourglass}
+              tone="info"
+              index={2}
+            />
+            <TiltStatCard
+              label="Overdue"
+              value={metrics.overdue}
+              icon={Clock}
+              tone="danger"
+              index={3}
+              valueToneClass={metrics.overdue > 0 ? 'text-error' : 'text-on-surface'}
+            />
           </section>
 
           {/* Empty State with Optional Sample Loader */}
           {tasks.length === 0 ? (
-            <section className="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
-              <ClipboardList size={32} className="text-on-surface-variant" aria-hidden="true" />
+            <section
+              className="surface-card rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md animate-stagger"
+              style={{ '--stagger-index': 4 } as React.CSSProperties}
+            >
+              <span className="w-12 h-12 rounded-md bg-surface-container-low border border-outline-variant/80 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
+                <ClipboardList size={26} className="text-on-surface-variant" aria-hidden="true" />
+              </span>
               <div className="flex flex-col gap-gutter-xs max-w-md">
                 <h2 className="font-headline text-headline-sm text-on-surface">
                   No tasks created yet
@@ -216,7 +208,7 @@ export function AdminDashboardPage() {
               <div className="flex flex-wrap items-center justify-center gap-gutter-sm">
                 <Link
                   to="/tasks/new"
-                  className="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg transition-colors duration-state-change"
+                  className="btn-primary inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg"
                 >
                   <Plus size={18} aria-hidden="true" />
                   <span>Add First Task</span>
@@ -225,7 +217,7 @@ export function AdminDashboardPage() {
                   type="button"
                   onClick={() => void handleLoadSamples()}
                   disabled={seeding}
-                  className="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low disabled:opacity-60 font-label text-label-lg transition-colors duration-state-change"
+                  className="btn-secondary inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-sm text-on-surface disabled:opacity-60 font-label text-label-lg"
                 >
                   {seeding ? 'Loading samples...' : 'Load Sample Data'}
                 </button>
@@ -234,18 +226,21 @@ export function AdminDashboardPage() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
               {/* Recent Tasks */}
-              <section className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
-                <header className="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <section
+                className="lg:col-span-7 surface-card rounded-md overflow-hidden animate-stagger"
+                style={{ '--stagger-index': 4 } as React.CSSProperties}
+              >
+                <header className="px-gutter-lg py-gutter-md border-b border-outline-variant/80 bg-gradient-to-b from-white to-[#faf9f6] flex items-center justify-between gap-gutter-sm">
                   <h2 className="font-headline text-headline-sm text-on-surface">Recent Tasks</h2>
                   <Link
                     to="/tasks"
-                    className="font-label text-label-md text-primary hover:text-brand-blue-hover whitespace-nowrap"
+                    className="btn-press font-label text-label-md text-primary hover:text-brand-blue-hover whitespace-nowrap"
                   >
                     View all
                   </Link>
                 </header>
 
-                <div className="divide-y divide-outline-variant">
+                <div className="divide-y divide-outline-variant/75">
                   {recentTasks.map((task) => {
                     const overdue = isTaskOverdue(task);
                     const dueSoon = isDeadlineApproaching(task);
@@ -253,11 +248,11 @@ export function AdminDashboardPage() {
                       <Link
                         key={task.taskId}
                         to={`/tasks/${task.taskId}`}
-                        className="block px-gutter-lg py-gutter-md hover:bg-surface-container-low transition-colors duration-state-change"
+                        className="group block px-gutter-lg py-gutter-md hover:bg-surface-container-low/70 active:bg-surface-container-low transition-all duration-150"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
                           <div className="flex flex-col gap-gutter-xs min-w-0">
-                            <span className="font-title text-title-md text-on-surface truncate">
+                            <span className="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-150 truncate">
                               {task.title}
                             </span>
                             <div className="flex flex-wrap items-center gap-gutter-xs text-on-surface-variant">
@@ -287,8 +282,11 @@ export function AdminDashboardPage() {
               </section>
 
               {/* Volunteer Progress Overview */}
-              <section className="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
-                <header className="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <section
+                className="lg:col-span-5 surface-card rounded-md overflow-hidden animate-stagger"
+                style={{ '--stagger-index': 5 } as React.CSSProperties}
+              >
+                <header className="px-gutter-lg py-gutter-md border-b border-outline-variant/80 bg-gradient-to-b from-white to-[#faf9f6] flex items-center justify-between gap-gutter-sm">
                   <h2 className="font-headline text-headline-sm text-on-surface">
                     Volunteer Progress
                   </h2>
@@ -314,10 +312,13 @@ export function AdminDashboardPage() {
                   </div>
                 ) : (
                   <div className="p-gutter-lg flex flex-col gap-gutter-md">
-                    {volunteerProgress.map((item) => {
+                    {volunteerProgress.map((item, idx) => {
                       const pct =
                         item.total > 0 ? Math.round((item.completed / item.total) * 100) : 0;
-                      const barColor = pct >= 60 ? 'bg-success' : 'bg-primary';
+                      const barColor =
+                        pct >= 60
+                          ? 'bg-gradient-to-r from-[#00823a] to-[#006d30]'
+                          : 'bg-gradient-to-r from-[#046bd2] to-[#0053a6]';
                       return (
                         <div key={item.name} className="flex flex-col gap-gutter-xs">
                           <div className="flex items-center justify-between gap-gutter-sm">
@@ -328,10 +329,13 @@ export function AdminDashboardPage() {
                               {item.completed} / {item.total} completed
                             </span>
                           </div>
-                          <div className="w-full h-2 rounded-full bg-surface-container-low overflow-hidden">
+                          <div className="w-full h-2.5 rounded-full progress-track overflow-hidden">
                             <div
-                              className={`h-full rounded-full ${barColor} transition-all duration-surface-enter`}
-                              style={{ width: `${pct}%` }}
+                              className={`h-full rounded-full progress-fill ${barColor}`}
+                              style={{
+                                width: `${pct}%`,
+                                animationDelay: `${260 + idx * 70}ms`,
+                              }}
                             />
                           </div>
                         </div>
