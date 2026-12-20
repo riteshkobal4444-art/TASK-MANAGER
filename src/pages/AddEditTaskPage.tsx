@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { FeedbackBanner } from '../components/FeedbackBanner';
 import { PageLoading } from '../components/LoadingSkeleton';
@@ -14,6 +14,7 @@ import {
 } from '../services/firestoreService';
 import type { Task, TaskStatus, VolunteerInvite } from '../types';
 import { TASK_STATUS_OPTIONS } from '../types';
+import { parseIsoParts } from '../utils/calendar';
 import { FIELD_LIMITS, getTodayIso } from '../utils/validation';
 
 interface AssigneeOption {
@@ -25,9 +26,16 @@ interface AssigneeOption {
 
 export function AddEditTaskPage() {
   const { taskId } = useParams<{ taskId?: string }>();
+  const [searchParams] = useSearchParams();
   const isEditing = Boolean(taskId);
   const navigate = useNavigate();
   const { profile, authReady } = useAuth();
+
+  const initialQueryDate = useMemo(() => {
+    if (isEditing) return null;
+    const raw = searchParams.get('date');
+    return raw && parseIsoParts(raw) ? raw : null;
+  }, [isEditing, searchParams]);
 
   const [existingTask, setExistingTask] = useState<Task | null>(null);
   const [volunteers, setVolunteers] = useState<VolunteerInvite[]>([]);
@@ -38,8 +46,9 @@ export function AddEditTaskPage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [assigneeEmail, setAssigneeEmail] = useState('');
-  const [startDate, setStartDate] = useState(getTodayIso());
+  const [startDate, setStartDate] = useState(() => initialQueryDate ?? getTodayIso());
   const [deadline, setDeadline] = useState(() => {
+    if (initialQueryDate) return initialQueryDate;
     const d = new Date();
     d.setDate(d.getDate() + 7);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(

@@ -11,6 +11,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { AddEditTaskPage } from './pages/AddEditTaskPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AllTasksPage } from './pages/AllTasksPage';
+import { CalendarPage } from './pages/CalendarPage';
 import { InviteAcceptPage } from './pages/InviteAcceptPage';
 import { LoginPage } from './pages/LoginPage';
 import { MyTasksPage } from './pages/MyTasksPage';
@@ -121,6 +122,15 @@ function AppRoutes() {
         element={
           <RequireAuth>
             <MyTasksPage />
+          </RequireAuth>
+        }
+      />
+
+      <Route
+        path="/calendar"
+        element={
+          <RequireAuth>
+            <CalendarPage />
           </RequireAuth>
         }
       />

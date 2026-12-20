@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
+  CalendarDays,
   CheckCircle2,
   ClipboardCheck,
   LayoutDashboard,
@@ -45,7 +46,8 @@ export function AppLayout({
       icon: ClipboardCheck,
       matchPaths: ['/tasks'],
     },
-    { to: '/my-tasks', label: 'My Tasks', mobileLabel: 'My Tasks', icon: CheckCircle2 },
+    { to: '/calendar', label: 'Calendar', mobileLabel: 'Cal', icon: CalendarDays },
+    { to: '/my-tasks', label: 'My Tasks', mobileLabel: 'Mine', icon: CheckCircle2 },
     { to: '/volunteers', label: 'Volunteers', mobileLabel: 'Team', icon: Users },
     { to: '/settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
   ];
@@ -58,6 +60,7 @@ export function AppLayout({
       icon: CheckCircle2,
       matchPaths: ['/tasks/'],
     },
+    { to: '/calendar', label: 'Calendar', mobileLabel: 'Calendar', icon: CalendarDays },
     { to: '/settings', label: 'Settings', mobileLabel: 'Settings', icon: Settings },
   ];
 
@@ -185,8 +188,8 @@ export function AppLayout({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobile navigation"
-        className={`lg:hidden fixed bottom-0 inset-x-0 z-30 chrome-bottombar px-gutter-xs py-gutter-xs grid ${
-          isAdmin ? 'grid-cols-5' : 'grid-cols-2'
+        className={`lg:hidden fixed bottom-0 inset-x-0 z-30 chrome-bottombar px-1 py-gutter-xs grid ${
+          isAdmin ? 'grid-cols-6' : 'grid-cols-3'
         }`}
       >
         {navItems.map((item) => {
@@ -197,12 +200,18 @@ export function AppLayout({
               key={item.to}
               to={item.to}
               aria-current={active ? 'page' : undefined}
-              className={`btn-press flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded-sm whitespace-nowrap ${
+              className={`btn-press flex flex-col items-center justify-center gap-0.5 min-h-[48px] min-w-0 px-0.5 rounded-sm whitespace-nowrap ${
                 active ? 'text-primary bg-primary-container/65' : 'text-on-surface-variant'
               }`}
             >
               <Icon size={20} strokeWidth={active ? 2.2 : 1.8} />
-              <span className="font-label text-label-sm">{item.mobileLabel}</span>
+              <span
+                className={`font-label truncate max-w-full ${
+                  isAdmin ? 'text-[10px] leading-tight sm:text-label-sm' : 'text-label-sm'
+                }`}
+              >
+                {item.mobileLabel}
+              </span>
             </NavLink>
           );
         })}
