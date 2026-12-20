@@ -2,7 +2,7 @@
 
 ## 1. Data Invariants
 
-1. **No Public Registration**: Only the bootstrapped admin (`riteshkobal4444@gmail.com`, verified email) or users whose verified lowercase email exists in an active `/invites/{inviteId}` document may create a `/users/{uid}` profile.
+1. **No Public Registration**: Only the bootstrapped admins (`riteshkobal4444@gmail.com` and `garadfoundation@gmail.com`, verified email) or users whose verified lowercase email exists in an active `/invites/{inviteId}` document may create a `/users/{uid}` profile.
 2. **Role Immutability & Anti-Escalation**: Non-admin users can never create a profile with `role: "admin"` and no user can modify `role`, `uid`, `email`, or `createdAt` after creation.
 3. **Volunteer Active Gate**: Every volunteer read/write on `/tasks` and `/tasks/{taskId}/activity` requires `users/{uid}.active == true`. Deactivating a volunteer synchronously revokes access.
 4. **Ownership & Field Scoping**: Volunteers can read/list only tasks matching their own verified lowercase email or UID, and can only update `status`, `remarks`, and `updatedAt` (never `title`, `description`, `assignedTo`, `assignedToEmail`, `assignedToName`, `startDate`, `deadline`, or `createdBy`).

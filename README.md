@@ -24,7 +24,7 @@ A responsive internal task management web application for Garad Foundation admin
 
 ## First Admin Account & Volunteer Onboarding
 
-1. **First Admin**: The verified email `riteshkobal4444@gmail.com` is bootstrapped as an admin in `firestore.rules` and `src/types/index.ts`. Signing in with that verified Google account automatically initializes the admin profile in `/users/{uid}`.
+1. **Bootstrapped Admin Accounts**: The verified emails `garadfoundation@gmail.com` and `riteshkobal4444@gmail.com` are bootstrapped as admins in `firestore.rules` and `src/types/index.ts`. Signing in with either verified Google account automatically initializes the admin profile in `/users/{uid}`.
 2. **Adding Volunteers (Free Starter-Tier Invitation Links)**:
    - Sign in as Admin and open **Volunteers**.
    - Click **Add Volunteer**, enter only the volunteer's **Full Name** and **Email Address**, and click **Send Invitation** (role is automatically assigned as `volunteer`).

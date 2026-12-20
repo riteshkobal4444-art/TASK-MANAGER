@@ -68,7 +68,10 @@ service cloud.firestore {
 
     function isBootstrappedAdmin() {
       return isVerified()
-        && userEmailLower() == 'riteshkobal4444@gmail.com';
+        && userEmailLower() in [
+          'riteshkobal4444@gmail.com',
+          'garadfoundation@gmail.com'
+        ];
     }
 
     function userDocPath(uid) {

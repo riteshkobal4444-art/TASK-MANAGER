@@ -94,3 +94,12 @@ export const TASK_STATUS_OPTIONS: TaskStatus[] = [
 ];
 
 export const BOOTSTRAPPED_ADMIN_EMAIL = 'riteshkobal4444@gmail.com';
+
+export const BOOTSTRAPPED_ADMIN_EMAILS: readonly string[] = [
+  'riteshkobal4444@gmail.com',
+  'garadfoundation@gmail.com',
+];
+
+export function isBootstrappedAdminEmail(email: string): boolean {
+  return BOOTSTRAPPED_ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}

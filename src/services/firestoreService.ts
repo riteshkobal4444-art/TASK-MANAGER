@@ -26,7 +26,7 @@ import type {
   UserProfile,
   VolunteerInvite,
 } from '../types';
-import { BOOTSTRAPPED_ADMIN_EMAIL } from '../types';
+import { isBootstrappedAdminEmail } from '../types';
 import {
   clampText,
   DATE_PATTERN,
@@ -100,8 +100,8 @@ export async function ensureAuthorizedProfile(params: {
     FIELD_LIMITS.NAME_MAX
   );
 
-  // Bootstrapped admin path
-  if (normalizedEmail === BOOTSTRAPPED_ADMIN_EMAIL) {
+  // Bootstrapped admin path (verified email allowlist mirrored in firestore.rules)
+  if (isBootstrappedAdminEmail(normalizedEmail)) {
     const path = `users/${params.uid}`;
     try {
       await setDoc(doc(db, 'users', params.uid), {
