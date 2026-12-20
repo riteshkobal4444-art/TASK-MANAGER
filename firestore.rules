@@ -254,7 +254,10 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if false;
+      allow delete: if isAdmin()
+        && isValidId(uid)
+        && uid != request.auth.uid
+        && existing().role == 'volunteer';
     }
 
     // ---------- /invites/{inviteId} ----------
@@ -302,7 +305,9 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if false;
+      allow delete: if isAdmin()
+        && isValidId(inviteId)
+        && existing().role == 'volunteer';
     }
 
     // ---------- /tasks/{taskId} ----------

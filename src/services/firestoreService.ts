@@ -404,6 +404,61 @@ export async function setVolunteerActiveState(params: {
   }
 }
 
+/**
+ * Atomically deletes a volunteer's Firestore directory record (/invites/{inviteId})
+ * and, if present and still a volunteer role, their profile (/users/{acceptedUid}).
+ * Historical tasks, remarks, and activity logs are intentionally preserved.
+ * Note: Firebase Authentication user deletion requires a trusted backend/Admin SDK
+ * (or manual removal in Firebase Console) and is not executed from the client.
+ */
+export async function deleteVolunteerAccount(params: {
+  invite: VolunteerInvite;
+  currentAdminUid: string;
+}): Promise<{ profileDeleted: boolean }> {
+  const { invite, currentAdminUid } = params;
+  if (invite.role !== 'volunteer') {
+    throw new Error('Only volunteer accounts can be deleted from Volunteer Management.');
+  }
+  if (invite.acceptedUid && invite.acceptedUid === currentAdminUid) {
+    throw new Error('You cannot delete your own active administrator account.');
+  }
+
+  const path = `invites/${invite.inviteId}`;
+  try {
+    const batch = writeBatch(db);
+    let profileDeleted = false;
+
+    if (invite.acceptedUid) {
+      const userRef = doc(db, 'users', invite.acceptedUid);
+      const userSnap = await getDoc(userRef);
+      if (userSnap.exists()) {
+        const userData = userSnap.data() as Partial<UserProfile>;
+        if (userData.role === 'admin') {
+          throw new Error(
+            'This account currently has Administrator privileges and cannot be deleted from Volunteer Management.'
+          );
+        }
+        batch.delete(userRef);
+        profileDeleted = true;
+      }
+    }
+
+    batch.delete(doc(db, 'invites', invite.inviteId));
+    await batch.commit();
+    return { profileDeleted };
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      (error.message.includes('Administrator privileges') ||
+        error.message.includes('Only volunteer accounts') ||
+        error.message.includes('cannot delete your own'))
+    ) {
+      throw error;
+    }
+    handleFirestoreError(error, OperationType.DELETE, path);
+  }
+}
+
 // ---------- Tasks ----------
 
 function validateTaskInput(input: TaskInput): TaskInput {

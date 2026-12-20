@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
   Check,
   Copy,
   Mail,
@@ -8,6 +9,7 @@ import {
   Pencil,
   RefreshCw,
   Share2,
+  Trash2,
   UserPlus,
   Users,
   X,
@@ -20,13 +22,14 @@ import { formatReadableError } from '../firebase/config';
 import { AppLayout } from '../layouts/AppLayout';
 import {
   createVolunteerInvite,
+  deleteVolunteerAccount,
   regenerateVolunteerInvite,
   setVolunteerActiveState,
   subscribeAllTasks,
   subscribeVolunteers,
   updateVolunteerProfile,
 } from '../services/firestoreService';
-import type { Task, VolunteerInvite } from '../types';
+import { isBootstrappedAdminEmail, type Task, type VolunteerInvite } from '../types';
 import {
   buildGmailComposeUrl,
   buildInviteEmailBody,
@@ -85,6 +88,19 @@ export function VolunteersPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editName, setEditName] = useState('');
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<VolunteerInvite | null>(null);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!deleteTarget) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !deleting) {
+        setDeleteTarget(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [deleteTarget, deleting]);
 
   useEffect(() => {
     if (!authReady || !profile) return;
@@ -255,6 +271,39 @@ export function VolunteersPage() {
     } catch (error) {
       setErrorMsg(formatReadableError(error));
     } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!profile || !deleteTarget || deleting) return;
+    const target = deleteTarget;
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setDeleting(true);
+    setBusyId(target.inviteId);
+    try {
+      await deleteVolunteerAccount({
+        invite: target,
+        currentAdminUid: profile.uid,
+      });
+      if (shareInvite?.inviteId === target.inviteId) {
+        setShareInvite(null);
+      }
+      if (editingId === target.inviteId) {
+        setEditingId(null);
+      }
+      setDeleteTarget(null);
+      const authNote = target.acceptedUid
+        ? ' Note: if you also want to remove the login credential from Firebase Authentication, delete it manually in Firebase Console.'
+        : '';
+      setSuccessMsg(
+        `Deleted ${target.name} (${target.email}) from the workspace directory. All historical tasks, remarks, and activity logs have been preserved, and this email can be added again anytime.${authNote}`
+      );
+    } catch (error) {
+      setErrorMsg(formatReadableError(error));
+    } finally {
+      setDeleting(false);
       setBusyId(null);
     }
   };
@@ -709,6 +758,21 @@ export function VolunteersPage() {
                                     >
                                       {v.active ? 'Deactivate' : 'Activate'}
                                     </button>
+                                    {v.acceptedUid !== profile?.uid && (
+                                      <button
+                                        type="button"
+                                        disabled={isBusy || deleting}
+                                        onClick={() => {
+                                          setErrorMsg(null);
+                                          setDeleteTarget(v);
+                                        }}
+                                        aria-label={`Delete account for ${v.name}`}
+                                        title="Delete account"
+                                        className="inline-flex items-center justify-center w-9 h-9 rounded text-error hover:bg-error-container/70 disabled:opacity-60 transition-colors"
+                                      >
+                                        <Trash2 size={16} aria-hidden="true" />
+                                      </button>
+                                    )}
                                   </>
                                 )}
                               </div>
@@ -835,6 +899,21 @@ export function VolunteersPage() {
                           >
                             {v.active ? 'Deactivate' : 'Activate'}
                           </button>
+                          {v.acceptedUid !== profile?.uid && (
+                            <button
+                              type="button"
+                              disabled={isBusy || deleting}
+                              onClick={() => {
+                                setErrorMsg(null);
+                                setDeleteTarget(v);
+                              }}
+                              aria-label={`Delete account for ${v.name}`}
+                              className="min-h-[36px] inline-flex items-center gap-1 px-gutter-sm py-gutter-xs rounded border border-error/25 bg-error-container/40 text-error font-label text-label-md whitespace-nowrap disabled:opacity-60"
+                            >
+                              <Trash2 size={15} aria-hidden="true" />
+                              <span>Delete</span>
+                            </button>
+                          )}
                         </div>
                       </div>
                     </article>
@@ -842,6 +921,102 @@ export function VolunteersPage() {
                 })}
               </section>
             </>
+          )}
+
+          {/* Delete Volunteer Confirmation Dialog */}
+          {deleteTarget && (
+            <div
+              className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-surface/45 backdrop-blur-[2px]"
+              onClick={() => {
+                if (!deleting) setDeleteTarget(null);
+              }}
+            >
+              <div
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby="delete-volunteer-title"
+                aria-describedby="delete-volunteer-desc"
+                onClick={(e) => e.stopPropagation()}
+                className="surface-card animate-panel-enter w-full max-w-[460px] rounded-lg p-gutter-lg flex flex-col gap-gutter-md"
+              >
+                <div className="flex items-start gap-gutter-sm">
+                  <span className="w-10 h-10 rounded-full bg-error-container text-error inline-flex items-center justify-center shrink-0 border border-error/15">
+                    <AlertTriangle size={20} aria-hidden="true" />
+                  </span>
+                  <div className="flex flex-col gap-1 min-w-0">
+                    <h2
+                      id="delete-volunteer-title"
+                      className="font-headline text-headline-sm text-on-surface"
+                    >
+                      Delete volunteer account?
+                    </h2>
+                    <p
+                      id="delete-volunteer-desc"
+                      className="font-body text-body-sm text-on-surface-variant"
+                    >
+                      This removes{' '}
+                      <strong className="text-on-surface">{deleteTarget.name}</strong> (
+                      <span className="break-all">{deleteTarget.email}</span>) from the
+                      volunteer directory and revokes their workspace access immediately.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-sm bg-surface-container-low border border-outline-variant/70 p-gutter-sm flex flex-col gap-1.5 font-body text-body-sm text-on-surface-variant">
+                  <p>
+                    <strong className="text-on-surface">Preserved:</strong> All historical
+                    tasks (
+                    <span className="tabular-nums">
+                      {countsByEmail.get(deleteTarget.email.toLowerCase())?.assigned ?? 0}
+                    </span>{' '}
+                    assigned), remarks, and activity logs remain intact.
+                  </p>
+                  <p>
+                    <strong className="text-on-surface">Re-adding email:</strong> You can
+                    invite this same email address again later as a new volunteer.
+                  </p>
+                  {deleteTarget.acceptedUid && (
+                    <p>
+                      <strong className="text-on-surface">Firebase Auth:</strong> This
+                      app does not delete the underlying Firebase Authentication login
+                      record from the browser. Remove it in Firebase Console only if you
+                      no longer want the login credential to exist.
+                    </p>
+                  )}
+                </div>
+
+                {isBootstrappedAdminEmail(deleteTarget.email) && (
+                  <div className="rounded-sm bg-warning-container/70 border border-warning/25 p-gutter-sm font-body text-body-sm text-on-warning-container">
+                    <strong>Note:</strong> This email is configured as a bootstrapped
+                    Admin account. Deleting this old volunteer record allows it to
+                    re-initialize cleanly as an Admin on its next verified sign-in
+                    (keeping all tasks and activity logs). If you prefer to keep the
+                    original profile metadata unchanged, reactivate and update its role
+                    in Firebase Console instead.
+                  </div>
+                )}
+
+                <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-xs pt-gutter-xs">
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={() => setDeleteTarget(null)}
+                    className="btn-secondary btn-press min-h-[42px] px-gutter-md rounded-sm font-label text-label-md text-on-surface disabled:opacity-60"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={deleting}
+                    onClick={() => void handleConfirmDelete()}
+                    className="btn-press inline-flex items-center justify-center gap-gutter-xs min-h-[42px] px-gutter-md rounded-sm bg-error text-on-error hover:opacity-95 font-label text-label-md disabled:opacity-60"
+                  >
+                    <Trash2 size={16} aria-hidden="true" />
+                    <span>{deleting ? 'Deleting...' : 'Delete Account'}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       )}
