@@ -1,0 +1,6 @@
+{
+  "name": "Garad Foundation — Task Management Workspace",
+  "description": "Internal task management web application for Garad Foundation administrators and volunteers with role-based access, progress tracking, and activity history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

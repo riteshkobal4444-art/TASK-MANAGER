@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings / Profile — Garad Foundation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="da72764ebb2cc897===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#046BD2',
+        'brand-blue-hover': '#045CB4',
+        'primary': '#0053A6',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#ECF0FF',
+        'on-primary-container': '#00356E',
+        'secondary': '#006A61',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6F4F1',
+        'on-secondary-container': '#004D46',
+        'background': '#FAF9F6',
+        'on-background': '#181C24',
+        'surface': '#FAF9F6',
+        'on-surface': '#181C24',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F2EE',
+        'surface-container': '#ECEAE4',
+        'surface-container-high': '#E4E1D9',
+        'surface-variant': '#E6E4DD',
+        'on-surface-variant': '#4B5260',
+        'outline': '#727784',
+        'outline-variant': '#DEDCD4',
+        'error': '#BF0715',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#93000B',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#004B20',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#6E3900',
+        'neutral-container': '#F3F4F6',
+        'on-neutral-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex lg:w-[240px] lg:shrink-0 lg:flex-col lg:justify-between bg-surface-container-lowest border-r border-outline-variant min-h-screen p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue">
+          <div class="w-9 h-9 rounded bg-primary-container flex items-center justify-center border border-outline-variant shrink-0" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3.5C8.201 3.5 3.5 8.201 3.5 14C3.5 19.799 8.201 24.5 14 24.5C19.799 24.5 24.5 19.799 24.5 14" stroke="#046BD2" stroke-width="2.4" stroke-linecap="round"></path>
+              <path d="M14 8.5C10.962 8.5 8.5 10.962 8.5 14C8.5 17.038 10.962 19.5 14 19.5C17.038 19.5 19.5 17.038 19.5 14H14" stroke="#0053A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="21.5" cy="6.5" r="2.2" fill="#006A61"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">Garad Foundation</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Task Workspace</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../all-tasks/AllTasks.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">All Tasks</span>
+          </a>
+          <a href="../my-tasks/MyTasksVolunteerView.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+            <span data-design-text-token="label-lg">My Tasks</span>
+          </a>
+          <a href="../volunteers/Volunteers.html" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Volunteers</span>
+          </a>
+          <a href="SettingsProfile.html" aria-current="page" class="flex items-center gap-gutter-sm min-h-[44px] px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <a href="SettingsProfile.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded border border-outline-variant bg-surface-container-low hover:border-brand-blue transition-colors duration-state-change">
+        <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md">SG</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Shubhangi Garad</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Admin</span>
+        </div>
+      </a>
+    </aside>
+
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center border border-outline-variant shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 3.5C8.201 3.5 3.5 8.201 3.5 14C3.5 19.799 8.201 24.5 14 24.5C19.799 24.5 24.5 19.799 24.5 14" stroke="#046BD2" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M14 8.5C10.962 8.5 8.5 10.962 8.5 14C8.5 17.038 10.962 19.5 14 19.5C17.038 19.5 19.5 17.038 19.5 14H14" stroke="#0053A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle cx="21.5" cy="6.5" r="2.2" fill="#006A61"></circle>
+          </svg>
+        </div>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Garad Foundation</span>
+      </a>
+      <a href="SettingsProfile.html" aria-label="Account settings" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">SG</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 px-gutter-md py-gutter-lg lg:px-gutter-xl lg:py-gutter-xl pb-24 lg:pb-gutter-xl">
+      <div class="max-w-2xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-md lg:text-headline-lg text-on-surface">Settings &amp; Profile</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage your account details and password.</p>
+        </section>
+
+        <!-- Profile Identity Card -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span data-design-text-token="title-md" class="font-title text-title-md">SG</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Shubhangi Garad</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">shubhangi@garadfoundation.org</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Admin</span>
+          </span>
+        </section>
+
+        <!-- Change Password Card -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Change Password</h2>
+          <form id="password-form" class="flex flex-col gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Current password</span>
+              <input type="password" required autocomplete="current-password" placeholder="Enter current password" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">New password</span>
+              <input type="password" required autocomplete="new-password" placeholder="At least 8 characters" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm new password</span>
+              <input type="password" required autocomplete="new-password" placeholder="Re-enter new password" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-brand-blue focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </label>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <p id="password-saved" hidden class="text-body-sm font-body text-success">Password updated successfully.</p>
+              <button type="submit" class="ml-auto inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-brand-blue-hover font-label text-label-lg transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Update Password</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Logout Section -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sign out of workspace</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">End your current session on this device.</p>
+          </div>
+          <a href="../login/Login.html" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-error-container text-on-error-container border border-outline-variant hover:bg-error hover:text-on-error transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+          </a>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant px-gutter-xs py-gutter-xs grid grid-cols-5">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../all-tasks/AllTasks.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tasks</span>
+      </a>
+      <a href="../my-tasks/MyTasksVolunteerView.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">task_alt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">My Tasks</span>
+      </a>
+      <a href="../volunteers/Volunteers.html" class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Team</span>
+      </a>
+      <a href="SettingsProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-h-[48px] rounded text-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('password-form');
+      var saved = document.getElementById('password-saved');
+      if (form && saved) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          form.reset();
+          saved.hidden = false;
+          setTimeout(function () { saved.hidden = true; }, 3000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

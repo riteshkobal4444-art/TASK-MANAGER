@@ -1,0 +1,398 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---------- Shared Primitives ----------
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.size() >= 3
+        && request.auth.token.email.size() <= 160;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateString(val) {
+      return val is string
+        && val.size() == 10
+        && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isValidStatus(status) {
+      return status in [
+        'Not Started',
+        'In Progress',
+        'Pending',
+        'Completed',
+        'On Hold'
+      ];
+    }
+
+    function userEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function emailToKey(email) {
+      return 'inv_' + email.lower()
+        .replace('_', '_US_')
+        .replace('@', '_AT_')
+        .replace('\\.', '_DOT_')
+        .replace('-', '_DASH_')
+        .replace('\\+', '_PLUS_');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified()
+        && userEmailLower() == 'riteshkobal4444@gmail.com';
+    }
+
+    function userDocPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function inviteDocPath(inviteId) {
+      return /databases/$(database)/documents/invites/$(inviteId);
+    }
+
+    function taskDocPath(taskId) {
+      return /databases/$(database)/documents/tasks/$(taskId);
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        isBootstrappedAdmin() || (
+          exists(userDocPath(request.auth.uid))
+          && get(userDocPath(request.auth.uid)).data.role == 'admin'
+          && get(userDocPath(request.auth.uid)).data.active == true
+        )
+      );
+    }
+
+    function isActiveVolunteer() {
+      return isVerified()
+        && exists(userDocPath(request.auth.uid))
+        && get(userDocPath(request.auth.uid)).data.role == 'volunteer'
+        && get(userDocPath(request.auth.uid)).data.active == true;
+    }
+
+    function isInvitedEmail() {
+      return isVerified()
+        && exists(inviteDocPath(emailToKey(request.auth.token.email)))
+        && get(inviteDocPath(emailToKey(request.auth.token.email))).data.active == true
+        && get(inviteDocPath(emailToKey(request.auth.token.email))).data.status == 'Invited'
+        && (!('expiresAt' in get(inviteDocPath(emailToKey(request.auth.token.email))).data)
+          || request.time < get(inviteDocPath(emailToKey(request.auth.token.email))).data.expiresAt);
+    }
+
+    function canAccessTask(taskId) {
+      let taskData = get(taskDocPath(taskId)).data;
+      return taskData.assignedTo == request.auth.uid
+        || taskData.assignedToEmail == userEmailLower();
+    }
+
+    // ---------- Entity Validation Blueprints ----------
+
+    function isValidUser(data) {
+      return data.keys().hasAll([
+          'uid', 'name', 'email', 'role', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'name', 'email', 'role', 'active', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160 && data.email == data.email.lower()
+        && data.role in ['admin', 'volunteer']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInvite(data) {
+      return data.keys().hasAll([
+          'inviteId', 'name', 'email', 'role', 'active', 'status',
+          'acceptedUid', 'invitedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'inviteId', 'name', 'email', 'role', 'active', 'status',
+          'acceptedUid', 'inviteToken', 'expiresAt', 'invitedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.inviteId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160 && data.email == data.email.lower()
+        && data.role == 'volunteer'
+        && data.active is bool
+        && data.status in ['Invited', 'Active', 'Deactivated']
+        && data.acceptedUid is string && data.acceptedUid.size() <= 128
+        && (!('inviteToken' in data) || (data.inviteToken is string && data.inviteToken.size() <= 128))
+        && (!('expiresAt' in data) || data.expiresAt is timestamp)
+        && isValidId(data.invitedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTask(data) {
+      return data.keys().hasAll([
+          'taskId', 'title', 'description', 'assignedTo', 'assignedToEmail',
+          'assignedToName', 'createdBy', 'startDate', 'deadline', 'status',
+          'remarks', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'taskId', 'title', 'description', 'assignedTo', 'assignedToEmail',
+          'assignedToName', 'createdBy', 'startDate', 'deadline', 'status',
+          'remarks', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.taskId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.description is string && data.description.size() <= 2000
+        && isValidId(data.assignedTo)
+        && data.assignedToEmail is string && data.assignedToEmail.size() >= 3 && data.assignedToEmail.size() <= 160 && data.assignedToEmail == data.assignedToEmail.lower()
+        && data.assignedToName is string && data.assignedToName.size() >= 1 && data.assignedToName.size() <= 120
+        && isValidId(data.createdBy)
+        && isValidDateString(data.startDate)
+        && isValidDateString(data.deadline)
+        && isValidStatus(data.status)
+        && data.remarks is string && data.remarks.size() <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidActivity(data) {
+      return data.keys().hasAll([
+          'activityId', 'taskId', 'userId', 'userName',
+          'action', 'details', 'statusAfter', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'activityId', 'taskId', 'userId', 'userName',
+          'action', 'details', 'statusAfter', 'createdAt'
+        ])
+        && isValidId(data.activityId)
+        && isValidId(data.taskId)
+        && isValidId(data.userId)
+        && data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 120
+        && data.action in [
+          'created',
+          'assigned',
+          'reassigned',
+          'deadline_changed',
+          'status_updated',
+          'remark_added',
+          'completed',
+          'updated'
+        ]
+        && data.details is string && data.details.size() >= 1 && data.details.size() <= 1000
+        && isValidStatus(data.statusAfter)
+        && data.createdAt is timestamp;
+    }
+
+    // ---------- /users/{uid} ----------
+
+    match /users/{uid} {
+      allow get: if isVerified() && isValidId(uid) && (
+        request.auth.uid == uid || isAdmin()
+      );
+
+      allow list: if isAdmin();
+
+      allow create: if isVerified()
+        && isValidId(uid)
+        && isValidUser(incoming())
+        && incoming().uid == uid
+        && incoming().uid == request.auth.uid
+        && incoming().email == userEmailLower()
+        && incoming().active == true
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (isBootstrappedAdmin() && incoming().role == 'admin')
+          || (incoming().role == 'volunteer' && isInvitedEmail())
+        );
+
+      allow update: if isVerified()
+        && isValidId(uid)
+        && isValidUser(incoming())
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'active', 'updatedAt']))
+          || (
+            request.auth.uid == uid
+            && existing().active == true
+            && incoming().active == existing().active
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- /invites/{inviteId} ----------
+
+    match /invites/{inviteId} {
+      allow get: if isVerified() && isValidId(inviteId) && (
+        isAdmin() || inviteId == emailToKey(request.auth.token.email)
+      );
+
+      allow list: if isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(inviteId)
+        && isValidInvite(incoming())
+        && incoming().inviteId == inviteId
+        && incoming().invitedBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && ('inviteToken' in incoming())
+        && incoming().inviteToken.size() >= 16
+        && ('expiresAt' in incoming())
+        && incoming().expiresAt > request.time;
+
+      allow update: if isVerified()
+        && isValidId(inviteId)
+        && isValidInvite(incoming())
+        && incoming().inviteId == existing().inviteId
+        && incoming().email == existing().email
+        && incoming().role == existing().role
+        && incoming().invitedBy == existing().invitedBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'active', 'status', 'inviteToken', 'expiresAt', 'updatedAt']))
+          || (
+            inviteId == emailToKey(request.auth.token.email)
+            && existing().active == true
+            && existing().status == 'Invited'
+            && (!('expiresAt' in existing()) || request.time < existing().expiresAt)
+            && incoming().status == 'Active'
+            && incoming().active == true
+            && incoming().acceptedUid == request.auth.uid
+            && incoming().inviteToken == ''
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'acceptedUid', 'inviteToken', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // ---------- /tasks/{taskId} ----------
+
+    match /tasks/{taskId} {
+      allow get: if isVerified() && isValidId(taskId) && (
+        isAdmin()
+        || (
+          isActiveVolunteer()
+          && (
+            existing().assignedTo == request.auth.uid
+            || existing().assignedToEmail == userEmailLower()
+          )
+        )
+      );
+
+      allow list: if isVerified() && (
+        isAdmin()
+        || (
+          isActiveVolunteer()
+          && existing().assignedToEmail == userEmailLower()
+        )
+      );
+
+      allow create: if isAdmin()
+        && isValidId(taskId)
+        && isValidTask(incoming())
+        && incoming().taskId == taskId
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerified()
+        && isValidId(taskId)
+        && isValidTask(incoming())
+        && incoming().taskId == existing().taskId
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'assignedTo', 'assignedToEmail',
+              'assignedToName', 'startDate', 'deadline', 'status',
+              'remarks', 'updatedAt'
+            ])
+          )
+          || (
+            isActiveVolunteer()
+            && existing().status != 'Completed'
+            && (
+              existing().assignedTo == request.auth.uid
+              || existing().assignedToEmail == userEmailLower()
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'remarks', 'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isAdmin() && isValidId(taskId);
+
+      // ---------- /tasks/{taskId}/activity/{activityId} ----------
+
+      match /activity/{activityId} {
+        allow get: if isVerified() && isValidId(taskId) && isValidId(activityId) && (
+          isAdmin()
+          || (isActiveVolunteer() && canAccessTask(taskId))
+        );
+
+        allow list: if isVerified() && isValidId(taskId) && (
+          isAdmin()
+          || (isActiveVolunteer() && canAccessTask(taskId))
+        );
+
+        allow create: if isVerified()
+          && isValidId(taskId)
+          && isValidId(activityId)
+          && isValidActivity(incoming())
+          && incoming().taskId == taskId
+          && incoming().activityId == activityId
+          && incoming().userId == request.auth.uid
+          && incoming().createdAt == request.time
+          && existsAfter(taskDocPath(taskId))
+          && (
+            isAdmin()
+            || (isActiveVolunteer() && canAccessTask(taskId))
+          );
+
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

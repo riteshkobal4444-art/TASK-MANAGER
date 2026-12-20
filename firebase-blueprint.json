@@ -1,0 +1,329 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Garad Foundation user account profile and RBAC state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase verified email address.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "description": "User authorization role.",
+          "enum": ["admin", "volunteer"]
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the account is currently active and permitted access."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp."
+        }
+      },
+      "required": ["uid", "name", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "VolunteerInvite": {
+      "title": "VolunteerInvite",
+      "description": "Admin-managed volunteer directory entry and secure invitation record.",
+      "type": "object",
+      "properties": {
+        "inviteId": {
+          "type": "string",
+          "description": "Deterministic ID derived from lowercase email.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Volunteer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase email address authorized to join as volunteer.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "description": "Assigned role on account activation.",
+          "enum": ["volunteer"]
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the volunteer account/invite is active."
+        },
+        "status": {
+          "type": "string",
+          "description": "Current onboarding status.",
+          "enum": ["Invited", "Active", "Deactivated"]
+        },
+        "acceptedUid": {
+          "type": "string",
+          "description": "Firebase Auth UID linked when volunteer signs in; empty when invited.",
+          "maxLength": 128
+        },
+        "inviteToken": {
+          "type": "string",
+          "description": "Cryptographically random single-use invitation token; cleared after acceptance.",
+          "maxLength": 128
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp after which an unaccepted invitation link expires."
+        },
+        "invitedBy": {
+          "type": "string",
+          "description": "Admin UID who created this volunteer record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated update timestamp."
+        }
+      },
+      "required": [
+        "inviteId",
+        "name",
+        "email",
+        "role",
+        "active",
+        "status",
+        "acceptedUid",
+        "invitedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Foundation task assigned to a volunteer by an admin.",
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "description": "Unique task document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short task title.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "description": "Task deliverable description and context.",
+          "maxLength": 2000
+        },
+        "assignedTo": {
+          "type": "string",
+          "description": "Assigned volunteer UID or inviteId prior to first sign-in.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assignedToEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercase email of assigned volunteer for secure access scoping.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "assignedToName": {
+          "type": "string",
+          "description": "Display name of assigned volunteer.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the admin who created the task.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "deadline": {
+          "type": "string",
+          "description": "Deadline date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current workflow status (Overdue is calculated, not stored).",
+          "enum": ["Not Started", "In Progress", "Pending", "Completed", "On Hold"]
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Latest progress note or remark.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated last update timestamp."
+        }
+      },
+      "required": [
+        "taskId",
+        "title",
+        "description",
+        "assignedTo",
+        "assignedToEmail",
+        "assignedToName",
+        "createdBy",
+        "startDate",
+        "deadline",
+        "status",
+        "remarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TaskActivity": {
+      "title": "TaskActivity",
+      "description": "Immutable audit record for task creation, assignment, status, and remark updates.",
+      "type": "object",
+      "properties": {
+        "activityId": {
+          "type": "string",
+          "description": "Unique activity record ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "taskId": {
+          "type": "string",
+          "description": "Parent task ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "UID of the user performing the action.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userName": {
+          "type": "string",
+          "description": "Display name of the acting user.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "action": {
+          "type": "string",
+          "description": "Type of event recorded.",
+          "enum": [
+            "created",
+            "assigned",
+            "reassigned",
+            "deadline_changed",
+            "status_updated",
+            "remark_added",
+            "completed",
+            "updated"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "description": "Human-readable description of the change.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "statusAfter": {
+          "type": "string",
+          "description": "Task status after this event.",
+          "enum": ["Not Started", "In Progress", "Pending", "Completed", "On Hold"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-generated event timestamp."
+        }
+      },
+      "required": [
+        "activityId",
+        "taskId",
+        "userId",
+        "userName",
+        "action",
+        "details",
+        "statusAfter",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles with RBAC role and active status (PII restricted to owner or admin)."
+    },
+    "/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/VolunteerInvite" },
+      "description": "Admin-managed volunteer directory and email-keyed invitations."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Foundation tasks created by admins and assigned to volunteers."
+    },
+    "/tasks/{taskId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/TaskActivity" },
+      "description": "Immutable activity audit log scoped to parent task access."
+    }
+  }
+}
